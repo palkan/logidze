@@ -15,21 +15,27 @@ jobs:
       BUNDLE_GEMFILE: gemfiles/${{ matrix.gemfile }}
       CI: true
       RAILS_ENV: test
+      AFTER_TRIGGER: ${{ matrix.after_trigger }}
       DATABASE_URL: postgres://postgres:postgres@localhost:5432
     strategy:
       fail-fast: false
       matrix:
-        ruby: ["3.4"]
-        postgres: ["16"]
+        ruby: ["4.0"]
+        postgres: ["18"]
         gemfile: [
-          rails8.gemfile
+          rails81.gemfile
         ]
         fx: ["false"]
         after_trigger: ["false"]
         include:
+        - ruby: "4.1.0-preview2"
+          postgres: "18"
+          gemfile: rails81.gemfile
+          fx: "false"
+          after_trigger: "false"
         - ruby: "3.4"
-          postgres: "16"
-          gemfile: rails8.gemfile
+          postgres: "17"
+          gemfile: rails81.gemfile
           fx: "false"
           after_trigger: "false"
         - ruby: "3.4"
@@ -48,7 +54,7 @@ jobs:
           gemfile: rails72.gemfile
           fx: "false"
           after_trigger: "false"
-        - ruby: "3.3"
+        - ruby: "3.4"
           postgres: "15"
           gemfile: railsmaster.gemfile
           fx: "false"
@@ -102,7 +108,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v6
     - uses: ruby/setup-ruby@v1
       with:
         ruby-version: ${{ matrix.ruby }}

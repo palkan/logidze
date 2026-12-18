@@ -4,7 +4,7 @@ ENV["RAILS_ENV"] = "test"
 
 begin
   require "debug" unless ENV["CI"] == "true"
-rescue LoadError # rubocop:disable Lint/HandleExceptions
+rescue LoadError
 end
 
 require "ammeter"

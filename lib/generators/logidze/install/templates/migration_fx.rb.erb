@@ -15,7 +15,15 @@ class <%= @migration_class_name %> < ActiveRecord::Migration[<%= ActiveRecord::M
     end
       <%- end %>
     <%- else -%>
-    create_function :<%= f.name %>, version: <%= f.version %>
+    reversible do |dir|
+      dir.up do
+        create_function :<%= f.name %>, version: <%= f.version %>
+      end
+
+      dir.down do
+        drop_function :<%= f.name %>
+      end
+    end
     <%- end %>
   <%- end -%>
   end

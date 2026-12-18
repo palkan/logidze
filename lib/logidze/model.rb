@@ -31,11 +31,9 @@ module Logidze
         Logidze.without_logging(&block)
       end
 
-      # rubocop: disable Naming/PredicateName
       def has_logidze?
         true
       end
-      # rubocop: enable Naming/PredicateName
 
       # Nullify log_data column for a association
       def reset_log_data

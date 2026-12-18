@@ -20,23 +20,23 @@ jobs:
   markdownlint:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v6
     - uses: ruby/setup-ruby@v1
       with:
-        ruby-version: 3.1
+        ruby-version: "3.4"
     - name: Run Markdown linter
       run: |
         gem install mdl
-        mdl *.md
+        mdl ./*.md
   rubocop:
     runs-on: ubuntu-latest
     env:
       BUNDLE_GEMFILE: gemfiles/rubocop.gemfile
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v6
     - uses: ruby/setup-ruby@v1
       with:
-        ruby-version: 3.1
+        ruby-version: "3.4"
         bundler-cache: true
     - name: Lint Markdown files with RuboCop
       run: |
@@ -44,29 +44,24 @@ jobs:
   forspell:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v6
     - name: Install Hunspell
       run: |
         sudo apt-get install hunspell
     - uses: ruby/setup-ruby@v1
       with:
-        ruby-version: 3.1
-    - name: Cache installed gems
-      uses: actions/cache@v3
-      with:
-        path: /home/runner/.rubies/ruby-3.1.0/lib/ruby/gems/3.1.0
-        key: gems-cache-${{ runner.os }}
+        ruby-version: "3.4"
     - name: Install Forspell
       run: gem install forspell
     - name: Run Forspell
-      run: forspell *.md
+      run: forspell ./*.md
   lychee:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v6
     - name: Link Checker
       id: lychee
-      uses: lycheeverse/lychee-action@v1.5.1
+      uses: lycheeverse/lychee-action@v2
       env:
         GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
       with:

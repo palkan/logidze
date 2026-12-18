@@ -699,4 +699,4 @@ Bug reports and pull requests are welcome on GitHub at [https://github.com/palka
 The gem is available as open source under the terms of the [MIT License](http://opensource.org/licenses/MIT).
 
 [fx]: https://github.com/teoljungberg/fx
-[bench results]: https://github.com/palkan/logidze/blob/feat-log-data-separate-storage/bench/performance/README.md
+[bench results]: https://github.com/palkan/logidze/blob/master/bench/performance/README.md
