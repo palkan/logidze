@@ -109,9 +109,9 @@ module Logidze # :nodoc:
         result = block.call
         result
       ensure
-        pg_reset_meta_param(prev_meta) unless transaction_in_error_state?
         meta_stack.pop
         Thread.current[:logidze_in_block] = was_in_block
+        pg_reset_meta_param(prev_meta) unless transaction_in_error_state?
       end
     end
 
