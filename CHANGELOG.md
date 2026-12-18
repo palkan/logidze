@@ -2,6 +2,10 @@
 
 ## master (unreleased)
 
+## 1.4.2 (2026-12-18)
+
+- Fix leaking meta on PG exceptions.
+
 - Add block-less versions of `with_responsible` and `with_metata`. ([@atomaka][])
 
 ## 1.4.1 (2025-06-05)
