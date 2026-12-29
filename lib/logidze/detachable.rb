@@ -55,7 +55,7 @@ module Logidze
 
     # Initialize log_data with the current state if it's null for a single record
     def create_logidze_snapshot!(timestamp: nil, only: nil, except: nil)
-      id_filter = "WHERE #{self.class.quoted_table_name}.id = #{id}"
+      id_filter = self.class.sanitize_sql_array(["WHERE #{self.class.quoted_table_name}.id = ?", id])
       self.class.create_logidze_snapshot(timestamp: timestamp, only: only, except: except, sql_filter: id_filter)
 
       reload_log_data

@@ -60,20 +60,16 @@ module Logidze
         all
       end
 
-      # Computes args for creating initializing snapshots in +.create_logidze_snapshot+ and +#create_logidze_snapshot!+
+      # The snapshot function takes column names as text values.
       def snapshot_query_args(timestamp: nil, only: nil, except: nil)
-        args = ["'null'"]
+        connection_pool.with_connection do |connection|
+          ts_column = connection.quote((timestamp || "null").to_s)
+          columns = only || except
+          next ts_column unless columns
 
-        args[0] = "'#{timestamp}'" if timestamp
-
-        columns = only || except
-
-        if columns
-          args[1] = "'{#{columns.join(",")}}'"
-          args[2] = only ? "true" : "false"
+          quoted_columns = columns.map { |column| connection.quote(column.to_s) }
+          "#{ts_column}, ARRAY[#{quoted_columns.join(", ")}]::text[], #{!!only}"
         end
-
-        args.join(", ")
       end
     end
 

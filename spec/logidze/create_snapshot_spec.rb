@@ -50,6 +50,12 @@ describe "create logidze snapshot", :db do
       expect(user.log_data.current_version.time).to eq(now.to_i * 1_000)
     end
 
+    specify "treats quotes and commas in column names literally" do
+      user.create_logidze_snapshot!(timestamp: "user's time", only: ["name", "user's age", "age,active"])
+
+      expect(user.log_data.current_version.changes).to eq({"name" => "test"})
+    end
+
     specify "columns filtering: only" do
       expect(user.log_data).to be_nil
 

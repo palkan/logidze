@@ -2,6 +2,10 @@
 
 ## master (unreleased)
 
+## 1.4.3 (2026-12-29)
+
+- Quote `#create_logidze_snapshot` arguments. ([@palkan][])
+
 ## 1.4.2 (2026-12-18)
 
 - Fix leaking meta on PG exceptions.
